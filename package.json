@@ -1,0 +1,9 @@
+{
+  "name": "jensen-costco-pacman",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8443",
+    "test": "node --test"
+  }
+}

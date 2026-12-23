@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leather Run</title>
+<meta name="description" content="A maze chase through a warehouse store. Grab every leather jacket, wear the newest one, and don't let the spies catch you.">
+<meta name="theme-color" content="#15497f">
+<meta property="og:title" content="Leather Run">
+<meta property="og:description" content="One man, one shopping cart, far too many leather jackets.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23c8202f'/><path d='M10 6l6 4 6-4 5 4 2 14-5 1-1-7v10H9V18l-1 7-5-1 2-14z' fill='%23111'/><path d='M16 10v18' stroke='%23fff' stroke-width='1.6'/></svg>">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<header class="sign">
+  <h1>Leather Run</h1>
+  <p class="store">Bulkco Wholesale</p>
+  <div class="controls">
+    <div class="switch" role="group" aria-label="View">
+      <button type="button" data-view="2d" aria-pressed="true">2D</button>
+      <button type="button" data-view="3d" aria-pressed="false">3D</button>
+    </div>
+    <button type="button" id="sound" aria-pressed="true">Sound on</button>
+    <button type="button" id="pause" disabled>Pause</button>
+  </div>
+</header>
+
+<main>
+  <section class="tally" aria-label="Score">
+    <p class="count"><span id="count">0</span> <span class="unit">jackets</span></p>
+    <p>Best <b id="best">0</b></p>
+    <p>Store <b id="level">1</b></p>
+    <p class="cards" id="cards" aria-label="3 membership cards left"></p>
+  </section>
+
+  <div class="stage" id="stage">
+    <canvas id="scene" hidden></canvas>
+    <canvas id="board" aria-label="The store, seen from above"></canvas>
+
+    <div class="overlay" id="title">
+      <div class="placard">
+        <h2>Buy every jacket in the store</h2>
+        <p>You have a cart and a weakness for leather. Four spies want a word. Each jacket goes on the moment you grab it, and the old one goes in the cart.</p>
+        <p>Eat a hot dog combo and you can ram the spies for the jackets they are hiding.</p>
+        <button type="button" class="go" id="start">Start shopping</button>
+        <p class="hint" id="hint">Arrow keys or WASD to steer. V switches between 2D and 3D.</p>
+      </div>
+    </div>
+
+    <div class="overlay" id="paused" hidden>
+      <div class="placard small">
+        <h2>Paused</h2>
+        <button type="button" class="go" id="resume">Keep shopping</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="over" hidden>
+      <div class="receipt" role="dialog" aria-labelledby="receipt-score">
+        <p class="center strong">BULKCO WHOLESALE</p>
+        <p class="center" id="caught-by"></p>
+        <p class="total" id="receipt-score"></p>
+        <p class="center" id="verdict"></p>
+        <ol id="lines" tabindex="0" aria-label="Every jacket bought"></ol>
+        <p class="sum"><span>Total</span><span id="sum"></span></p>
+        <button type="button" class="go" id="again">Shop again</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="tag" aria-label="Now wearing">
+    <p class="tag-head"><span>Now wearing</span><span id="sku"></span></p>
+    <canvas id="portrait" width="360" height="330"></canvas>
+    <div class="tag-body">
+      <p class="tag-name" id="jacket-name"></p>
+      <p class="tag-fine" id="jacket-fine"></p>
+      <p class="price" id="price"></p>
+    </div>
+  </aside>
+
+  <aside class="haul" aria-label="In the cart">
+    <h2>In the cart: <span id="cart-count">0</span></h2>
+    <ul id="cart"></ul>
+  </aside>
+
+  <aside class="wanted" aria-label="Spies">
+    <h2>Spotted in the store</h2>
+    <ul id="spies"></ul>
+  </aside>
+
+  <div class="pad" aria-label="Steering">
+    <button type="button" data-dir="up" aria-label="Up">▲</button>
+    <button type="button" data-dir="left" aria-label="Left">◀</button>
+    <button type="button" data-dir="down" aria-label="Down">▼</button>
+    <button type="button" data-dir="right" aria-label="Right">▶</button>
+  </div>
+</main>
+<script type="module" src="js/main.js?v=1"></script>
+</body>
+</html>
